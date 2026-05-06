@@ -1,0 +1,73 @@
+{
+  "repo": "radian-plat-kube-hub",
+  "language": "Java",
+  "category": "Platform engineering",
+  "goal": "Package a Java local lab for kube analysis with fixture event logs, golden state snapshots, and documented operating limits.",
+  "review_model": {
+    "terms": [
+      "rollout width",
+      "quota pressure",
+      "route drift",
+      "secret scope"
+    ],
+    "lanes": [
+      "ship",
+      "watch",
+      "hold"
+    ],
+    "score": "signal * 2 + slack + confidence - drag * 3",
+    "purpose": "surface the domain-specific cases that need the most careful review"
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "focus": "rollout width",
+      "signal": 51,
+      "slack": 29,
+      "drag": 21,
+      "confidence": 74,
+      "score": 142,
+      "lane": "ship"
+    },
+    {
+      "name": "stress",
+      "focus": "quota pressure",
+      "signal": 49,
+      "slack": 24,
+      "drag": 17,
+      "confidence": 77,
+      "score": 148,
+      "lane": "ship"
+    },
+    {
+      "name": "edge",
+      "focus": "route drift",
+      "signal": 77,
+      "slack": 37,
+      "drag": 28,
+      "confidence": 90,
+      "score": 197,
+      "lane": "ship"
+    },
+    {
+      "name": "recovery",
+      "focus": "secret scope",
+      "signal": 52,
+      "slack": 23,
+      "drag": 31,
+      "confidence": 81,
+      "score": 115,
+      "lane": "watch"
+    },
+    {
+      "name": "stale",
+      "focus": "rollout width",
+      "signal": 57,
+      "slack": 31,
+      "drag": 11,
+      "confidence": 91,
+      "score": 203,
+      "lane": "ship"
+    }
+  ]
+}
