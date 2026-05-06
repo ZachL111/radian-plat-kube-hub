@@ -1,0 +1,32 @@
+{
+  "index": 133,
+  "phase": 2,
+  "batch": 15,
+  "name": "radian-plat-kube-hub",
+  "planned_name": "radian-plat-kube-hub",
+  "language": "Java",
+  "category": "Platform engineering",
+  "goal": "Package a Java local lab for kube analysis with fixture event logs, golden state snapshots, and documented operating limits.",
+  "repository_url": "https://github.com/ZachL111/radian-plat-kube-hub",
+  "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1",
+  "model": {
+    "inputs": [
+      "demand",
+      "capacity",
+      "latency",
+      "risk",
+      "weight"
+    ],
+    "threshold": 171,
+    "risk_penalty": 5,
+    "latency_penalty": 2,
+    "weight_bonus": 4,
+    "decision_rule": "accept when score is greater than or equal to threshold, otherwise review"
+  },
+  "quality_gates": [
+    "readme constraint scan",
+    "fixture presence check",
+    "metadata JSON parse",
+    "language verifier"
+  ]
+}

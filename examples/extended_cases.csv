@@ -1,0 +1,7 @@
+name,demand,capacity,latency,risk,weight,score,decision,reason
+baseline,65,82,18,11,9,157,review,platform engineering baseline scenario exercises the review path for bounded failure handling
+pressure,82,75,25,22,8,111,review,platform engineering pressure scenario exercises the review path for bounded failure handling
+surge,102,93,21,15,11,224,accept,platform engineering surge scenario keeps the local fixture within the modeled acceptance band
+degraded,72,60,37,24,6,34,review,platform engineering degraded scenario exercises the review path for bounded failure handling
+recovery,87,101,19,10,9,223,accept,platform engineering recovery scenario keeps the local fixture within the modeled acceptance band
+boundary,70,82,22,15,8,135,review,platform engineering boundary scenario exercises the review path for bounded failure handling
